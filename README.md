@@ -1,16 +1,14 @@
-# even-mrd
+# even-mrd (archived)
 
-Even Hospital Race Course Road (EHRC) medical-records pipeline: scanned paper records from the vendor are mirrored from Google Drive into GCP (`clinical-infra`), every page is classified into the MRD document-type taxonomy, and filed records are indexed for Pulse and the other Even apps.
+**This repo was merged into [`vinaybhardwaj-commits/even-doc-classifier`](https://github.com/vinaybhardwaj-commits/even-doc-classifier) on 14 Dec 2026, with its full history.** Work there; this repo is read-only.
 
-Owner: Dr Vinay Bhardwaj. Runs in GCP project `clinical-infra` (asia-south1). Patient data never enters this repo.
+Where things went in even-doc-classifier:
 
-| Path | What |
+| Was here | Now |
 | --- | --- |
-| `mrd/mirror.py` | Drive → `gs://clinical-infra-mrd-drive-mirror` copy, objects named by SHA-256, resumable manifest |
-| `mrd/label.py` | Vendor file names → taxonomy codes (weak labels) |
-| `mrd/eval_baseline.py`, `mrd/score.py` | Baseline document-level classifier eval and scorer |
-| `taxonomy/` | 78-code document-type taxonomy and linking rubric |
+| `upload/`, `intake/`, `deploy/`, `mrd/`, `taxonomy/`, `docs/` | same paths |
+| `common/` | `mrdcommon/` |
+| `tests/` | `tests/mrd/` |
+| `mrd/` frozen classifier copies (`build_lexicon`, `u_*`, `v3_*`) | dropped; `classifier/` is the only copy |
 
-Baseline (9 Dec 2026, 675 labelled documents, 37 types, first 3 pages, Vertex asia-south1): gemini-3.5-flash 78.2% top-1, 86.8% top-2, 92.0% family-level.
-
-**Classifier moved (9 Dec 2026):** the readers, adjudicators, lexicon and scoring now live in the private repo `vinaybhardwaj-commits/even-doc-classifier`. Copies here stay frozen at d15623d; new classifier work happens there.
+The live services (`mrd-upload`, `mrd-intake`, `classify-v2`, the Drive sweeper) redeploy from even-doc-classifier; see its README. The last commit here before the merge was 597609c.
